@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Маримо&Сo · 2013–2017</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f8f7f2;--paper:#fffefa;--ink:#232d2a;--sub:#636b65;--hair:#dfdfd6;--green:#185948;--light:#e3eee6;--accent:#ac552c;--size:20px;--head:78px;color-scheme:light}
+:root.dark{--bg:#191e1e;--paper:#202726;--ink:#ebe9dc;--sub:#a7b3ae;--hair:#384340;--green:#92cfb8;--light:#2c423b;--accent:#f4ad80;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+button,input,select{font:inherit;color:inherit;background:none;border:0;min-width:0}
+button,select{cursor:pointer}button,a,input,select{touch-action:manipulation}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;border-radius:9px;padding:6px 11px;text-decoration:none}
+button:disabled{opacity:.35;cursor:default}
+button:not(:disabled):hover,.btn:hover{color:var(--green);background:var(--light)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+a{color:var(--green);text-underline-offset:3px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{height:var(--head);position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--hair);z-index:5}
+.top,.layout{max-width:1130px;margin:auto;padding:0 36px}
+.top{display:flex;align-items:center;gap:10px;height:100%}
+.brand{display:flex;align-items:center;gap:12px;color:var(--green);margin-right:auto;white-space:nowrap;cursor:pointer}
+.brand>svg{width:41px;height:43px;stroke-width:1.6}
+.brand strong{font:700 29px/1 Georgia,serif;letter-spacing:-1.1px}
+.era{color:var(--sub);padding-left:17px;border-left:1px solid var(--hair);margin-left:7px;font-size:14px;letter-spacing:1px}
+.search{width:min(310px,29vw);display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--hair);padding:9px 14px;border-radius:30px;color:var(--sub);margin-right:12px}
+.search input{width:100%;outline:0;color:var(--ink);padding:0}
+.search:focus-within{border-color:var(--green)}
+.top button{padding:7px 9px}
+.layout{display:grid;grid-template-columns:208px minmax(0,766px);gap:clamp(35px,5vw,75px);padding-top:40px;padding-bottom:72px}
+aside{align-self:start;position:sticky;top:calc(var(--head) + 35px);max-height:calc(100vh - var(--head) - 48px);overflow:auto;padding-right:2px}
+aside button{width:100%;justify-content:start;padding:9px 12px;gap:11px;font-weight:500;min-height:42px}
+aside button small{margin-left:auto;font-size:13px;font-weight:400;font-variant-numeric:tabular-nums;color:var(--sub)}
+.active{background:var(--light);color:var(--green)}
+aside h3{margin:29px 12px 10px;letter-spacing:2px;font-size:11px;text-transform:uppercase;color:var(--sub)}
+.year{font-size:16px;font-variant-numeric:tabular-nums}
+.year svg{width:15px;color:var(--sub)}
+.months{padding:3px 0 5px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px}
+.months button{justify-content:center;padding:1px;min-height:30px;font-size:13px}
+aside .opts{margin:23px 4px 0;border-top:1px solid var(--hair);padding:21px 5px;color:var(--sub);font-size:14px}
+.opts label{display:flex;align-items:center;gap:8px;cursor:pointer}
+input[type=checkbox]{accent-color:var(--green);width:16px;height:16px;margin:0}
+.detail{margin:14px 0;font-size:13px;line-height:1.6}
+main{min-width:0}
+.navHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 22px}
+h1{font:normal clamp(30px,3vw,40px)/1.2 Georgia,serif;letter-spacing:-1.2px;margin:0;overflow-wrap:anywhere}
+.kicker{font-size:13px;color:var(--sub);margin-top:5px}
+.pager{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:14px;color:var(--sub)}
+.pager button,.boxed{border:1px solid var(--hair);background:var(--paper);color:var(--green);padding:6px;width:38px}
+.pager input{text-align:center;width:51px;height:35px;border:1px solid var(--hair);background:var(--paper);border-radius:8px;padding:3px 0;color:var(--ink);font-variant-numeric:tabular-nums}
+.pager label{display:flex;gap:6px;align-items:center}
+.sheet{background:var(--paper);border:1px solid var(--hair);border-radius:16px;padding:0 clamp(20px,3.8vw,52px)}
+article{padding:30px 0 35px;scroll-margin-top:calc(var(--head) + 14px);overflow-wrap:anywhere}
+article+article{border-top:1px solid var(--hair)}
+.meta{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+.meta time{color:var(--green);font-weight:600}
+.meta .tools{margin-left:auto;display:flex;gap:4px;align-items:center}
+.meta button,.meta a{min-height:34px;padding:5px 7px;color:var(--sub)}
+.meta .marked{color:var(--accent)}
+.marked svg{fill:currentColor}
+.text{font:var(--size)/1.63 Georgia,"Times New Roman",serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.text .tag{font:500 .78em/1.55 "Segoe UI",sans-serif;text-decoration:none}
+.text a:hover{text-decoration:underline}
+mark{background:#ffe5a0;color:#29230e;border-radius:3px}
+.postStats{display:flex;align-items:center;gap:12px;margin:17px 0 -7px;color:var(--sub);font-variant-numeric:tabular-nums;font-size:14px;flex-wrap:wrap}
+.author{margin-right:auto;max-width:100%;font-weight:500;min-width:0}
+.author a{color:inherit;text-decoration:none}
+.author a:hover{text-decoration:underline}
+.score,.replies{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;line-height:1.2}
+.score svg{color:var(--accent);width:18px}
+.replies{color:var(--green);font-weight:600;background:var(--light);padding:6px 10px;min-height:34px}
+.replies:hover{box-shadow:inset 0 0 0 1px var(--green)}
+.replies svg{width:18px}
+.replies svg:last-child{width:14px}
+.replies[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.replies:disabled{opacity:1;color:var(--sub);background:none}
+.thread{background:var(--bg);border-radius:12px;margin-top:18px;padding:4px 20px;overflow-anchor:none}
+.comment{padding:16px 0}
+.comment+.comment{border-top:1px solid var(--hair)}
+.commentHeader{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:baseline;color:var(--green);font-size:14px;font-weight:600}
+.commentHeader a{color:var(--sub);font-size:12px;font-weight:400;text-decoration:none}
+.commentHeader a:hover{text-decoration:underline}
+.commentText{font-size:clamp(15px,calc(var(--size) - 3px),22px);line-height:1.55;white-space:pre-wrap;margin-top:5px}
+.threadBottom{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;border-top:1px solid var(--hair);padding:10px 0;font-size:14px;color:var(--green)}
+.threadBottom button{padding:5px 8px}
+.offlineHint{font-size:14px;margin:13px 0;color:var(--sub)}
+.opts label+label{margin-top:12px}
+.photos .unavailable{font-size:14px;padding:12px;background:var(--bg);min-height:58px;text-align:center}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:18px}
+.photos:has(>:only-child){grid-template-columns:1fr}
+.photos button{margin:0;padding:0;overflow:hidden;background:var(--bg);border-radius:7px}
+.photos img{display:block;max-width:100%;height:auto;max-height:590px;object-fit:contain}
+.media{margin-top:15px;display:grid;gap:4px}
+.media a,.extra{font:14px/1.5 "Segoe UI",sans-serif;color:var(--green);text-decoration:none;padding:6px 0;display:flex;align-items:center;gap:9px}
+.media a:hover{text-decoration:underline}
+.media svg{width:17px;height:17px}
+details{margin-top:10px;color:var(--sub);font-size:14px}
+summary{cursor:pointer}
+blockquote{border-left:3px solid var(--hair);margin:18px 0 0;padding-left:17px}
+.blank{padding:38px 6px;color:var(--sub)}
+.bottom{display:flex;align-items:center;justify-content:space-between;margin-top:20px;gap:8px}
+.bottom button{font-weight:500}
+#next{background:var(--green);color:var(--paper);padding:11px 19px}
+#return{border:1px solid var(--hair);background:var(--paper);margin:0 0 18px;font-size:14px;color:var(--green)}
+#mobile,.onlyMobile,[hidden]{display:none!important}
+dialog{border:1px solid var(--hair);border-radius:14px;padding:20px;background:var(--paper);color:var(--ink);max-width:94vw}
+dialog::backdrop{background:#081816aa}
+dialog img{max-width:84vw;max-height:76vh;display:block;margin:auto}
+dialog footer{display:flex;align-items:center;gap:16px;justify-content:space-between;margin-top:14px}
+#notice{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;font-size:14px;border-radius:10px;z-index:8}
+#navBar{position:absolute;height:2px;background:var(--green);bottom:-1px;left:0}
+@media(max-width:900px){
+ .top,.layout{padding-left:22px;padding-right:22px}.layout{grid-template-columns:170px minmax(0,1fr);gap:24px}.era{display:none}.navHead{flex-wrap:wrap}
+ .sheet{padding:0 26px}.navHead h1{font-size:31px}aside button{font-size:14px;padding:7px;gap:6px}
+}
+@media(max-width:730px){
+ :root{--head:61px}.top{padding:0 12px;gap:3px}.brand{gap:7px}.brand strong{font-size:23px}.brand>svg{width:31px}
+ .layout{display:block;padding:15px 12px 42px}.search{display:none}.top button{padding:5px 7px;min-height:36px}
+ #mobile,.onlyMobile{display:flex!important}#mobile{justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--green);font-size:14px}
+ #mobile{flex-wrap:wrap;gap:8px}#mobile label{display:flex;align-items:center;gap:6px}
+ #mobile select{max-width:43%;color:var(--green);padding:7px 2px}
+ .thread{padding:3px 12px}.postStats{gap:9px;font-size:13px}.author{flex:1}
+ .top.open .brand{display:none}.top.open .search{display:flex;flex:1;margin:0}
+ aside{display:none}.sheet{padding:0 18px;border-radius:12px}.navHead{margin:0 4px 13px;gap:10px}.navHead h1{font-size:27px}
+ .pager{gap:5px;font-size:13px}.pager button{width:32px;min-height:33px}.pager input{width:40px;height:32px}
+ .meta{gap:5px;font-size:13px;margin-bottom:10px}.meta .tools{gap:0}.meta .tools a span{display:none}
+ article{padding:18px 0 24px}.text{font-size:calc(var(--size) - 1px);line-height:1.57}
+ .bottom{font-size:14px}#next{padding:9px 12px}.bottom button{padding:7px}
+}
+</style></head>
+<body>
+<header><div class="top">
+<div class="brand" role="button" tabindex="0" aria-label="В начало архива"><svg viewBox="0 0 42 44" aria-hidden="true"><path fill="currentColor" stroke="none" d="M1 7Q11 6 19 13V39Q12 33 1 33ZM41 7Q31 6 23 13V39Q30 33 41 33Z"/><path d="M8 3Q15 4 21 9Q27 4 34 3"/><path d="M7 15l7 3m-7 3 7 3m14-6 7-3m-7 9 7-3" stroke="var(--paper)"/></svg><strong>Маримо&Сo</strong><span class="era">2013 — 2017</span></div>
+<label class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="Поиск по записям" aria-label="Поиск по записям"></label>
+<button class="onlyMobile" id="find" aria-label="Поиск" data-icon="search"></button>
+<button id="font" aria-label="Размер текста" title="Размер текста" style="font:21px Georgia">Аа</button>
+<button id="theme" title="Сменить тему" aria-label="Сменить тему"></button>
+</div><div id="navBar"></div></header>
+<div class="layout">
+<aside><nav id="sections" aria-label="Разделы"></nav><h3>По годам</h3><nav id="years" aria-label="Годы и месяцы"></nav>
+<div class="opts"><label><input id="textOnly" type="checkbox">Только с текстом</label><label><input id="photoOnly" type="checkbox">С фото</label><div class="detail" id="status"></div></div></aside>
+<main>
+<div id="mobile"><select id="jump" aria-label="Раздел архива"></select><label><input type="checkbox" id="mText">С текстом</label><label><input type="checkbox" id="mPhoto">С фото</label></div>
+<button id="return" hidden>← Вернуться к чтению</button>
+<div class="navHead"><div><h1 id="heading">Открываю архив…</h1><div id="subtitle" class="kicker"></div></div>
+<div class="pager"><button data-dir="-1" aria-label="Предыдущая страница" data-icon="left"></button><label><input inputmode="numeric" id="page" aria-label="Номер страницы"> из <span id="maxPage"></span></label><button data-dir="1" aria-label="Следующая страница" data-icon="right"></button></div></div>
+<div id="feed" class="sheet"></div>
+<div class="bottom"><button data-dir="-1"><i data-icon="left"></i>Назад</button><span id="progress" class="kicker"></span><button data-dir="1" id="next">Дальше<i data-icon="right"></i></button></div>
+</main></div>
+<dialog id="zoom"><img alt="Фотография к записи"><footer><a target="_blank" rel="noopener noreferrer">Открыть в VK ↗</a><button onclick="this.closest('dialog').close()">Закрыть</button></footer></dialog>
+<div id="notice" role="status" hidden></div>
+
+<script>
+
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const shapes={search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',left:'<path d="m14 6-6 6 6 6"/>',right:'<path d="m10 6 6 6-6 6"/>',down:'<path d="m6 10 6 6 6-6"/>',mark:'<path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4z"/>',book:'<path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/>',moon:'<path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>',out:'<path d="M9 5H5v14h14v-4M13 4h7v7m0-7L10 14"/>',a:'<path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/>',v:'<path d="m7 4 13 8-13 8z"/>'};
+shapes.heart='<path d="M20.9 5.8a5.5 5.5 0 0 0-7.8 0L12 7l-1.1-1.2a5.5 5.5 0 0 0-7.8 7.8l1 1L12 22l7.9-7.4 1-1a5.5 5.5 0 0 0 0-7.8Z"/>';
+shapes.chat='<path d="M21 11.5a9 8.5 0 0 1-9 8.5q-2.2 0-4.1-.9L3 21l1.5-4.9A8 8 0 0 1 3 11.5a9 8.5 0 0 1 18 0Z"/>';
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+shapes[k]+'</svg>';
+$$('[data-icon]').forEach(n=>{n.innerHTML=icon(n.dataset.icon);if(n.tagName==='I')n.style.display='flex'});
+const esc=s=>String(s??'').replace(/[<>&"']/g,x=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[x]));
+const months='Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split(' ');
+const gen='января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ');
+const month=d=>months[+d.slice(5,7)-1]+' '+d.slice(0,4);
+const day=d=>+d.slice(8,10)+' '+gen[+d.slice(5,7)-1]+' '+d.slice(0,4);
+const fmt=n=>n.toLocaleString('ru-RU'),key='marimodesu-reader-v1',per=10;
+let all=[],list=[],index=new Map(),totals={},timer,saveTimer,historyStack=[],favs=new Set(),photoStore=new Map(),loading=new Set(),restoreToken=0,live=false;
+let state={section:'',q:'',text:false,photo:false,page:0,id:null,offset:0,size:20,dark:false},canSave=true;
+try{const old=JSON.parse(localStorage.getItem(key)||'{}');Object.assign(state,old);favs=new Set(old.favs||[]);historyStack=old.stack||[]}catch{canSave=false}
+function persist(){
+ try{localStorage.setItem(key,JSON.stringify({...state,favs:[...favs],stack:historyStack.slice(-30)}))}catch{canSave=false}
+ $('#status').textContent=canSave?'Место чтения сохраняется в этом браузере.':'Браузер запретил сохранение места чтения.';
+}
+function prefs(){
+ document.documentElement.classList.toggle('dark',state.dark);
+ document.documentElement.style.setProperty('--size',state.size+'px');
+ $('#theme').innerHTML=icon(state.dark?'sun':'moon');
+}
+prefs();
+function note(s){$('#notice').hidden=false;$('#notice').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#notice').hidden=true,2100)}
+function current(){
+ const y=$('header').offsetHeight+18;
+ const nodes=$$('article');
+ return nodes.find(n=>n.getBoundingClientRect().bottom>y)||nodes.at(-1);
+}
+function save(){
+ if(!live)return;
+ const n=current();
+ if(n){
+  state.id=+n.id.slice(1);
+  state.offset=scrollY<3?null:Math.round(n.getBoundingClientRect().top-$('header').offsetHeight);
+  state.discussion=n.querySelector('.replies[aria-expanded=true]')?state.id:null;
+ }
+ persist();
+}
+function updateBar(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ $('#navBar').style.width=(list.length?100*(state.page+Math.min(1,scrollY/Math.max(1,max)))/Math.ceil(list.length/per):0)+'%';
+}
+addEventListener('scroll',()=>{updateBar();clearTimeout(saveTimer);saveTimer=setTimeout(save,140)},{passive:true});
+addEventListener('pagehide',save);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+history.scrollRestoration='manual';
+const original=p=>'https://vk.ru/wall'+p[6]+'_'+p[0];
+function link(h,t,cl=''){
+ if(!/^https?:\/\//i.test(h))return esc(t);
+ const hit=h.match(/^https?:\/\/(?:m\.)?vk\.(?:ru|com)\/(?:[^\s]*?[?&]w=)?wall-62359442_(\d+)(?:$|[?#&])/i);
+ const local=hit&&index.has(+hit[1]);
+ return '<a class="'+cl+'" href="'+esc(h)+'" '+(local?'data-post="'+hit[1]+'"':'target="_blank" rel="noopener noreferrer"')+'>'+esc(t)+'</a>';
+}
+function plain(s){
+ if(!state.q)return esc(s);
+ const needle=state.q.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
+ return s.split(new RegExp('('+needle+')','gi')).map((v,i)=>i%2?'<mark>'+esc(v)+'</mark>':esc(v)).join('');
+}
+function prose(s){
+ const pattern=/\[#alias\|([^\]|]*)\|([^\]]+)\]|\[((?:id|club|public)\d+)\|([^\]]+)\]|https?:\/\/[^\s<>\[\]"]+|#[\p{L}\d_]+(?:@marimodesu)?/giu;
+ let out='',prev=0;
+ for(const m of s.matchAll(pattern)){
+  out+=plain(s.slice(prev,m.index));prev=m.index+m[0].length;
+  if(m[3])out+=link('https://vk.ru/'+m[3],m[4]);
+  else if(m[1]!=null)out+=link(m[2],m[1]||m[2]);
+  else if(m[0][0]==='#'){
+   let tag=m[0].replace(/@marimodesu$/i,'');
+   out+='<a href="#" class="tag" data-tag="'+esc(tag)+'">'+esc(tag)+'</a>';
+  }else{
+   const url=m[0].replace(/[,.:;!?)»]+$/,'');out+=link(url,url)+esc(m[0].slice(url.length))
+  }
+ }
+ return out+plain(s.slice(prev));
+}
+function loadPhotos(batch,items){
+ photoStore.set(batch,items);loading.delete(batch);
+ if(photoStore.size>18)photoStore.delete(photoStore.keys().next().value);
+ $$('img[data-batch="'+batch+'"]').forEach(im=>im.src='data:image/webp;base64,'+items[+im.dataset.num%32])
+}
+function showImg(im){
+ const n=+im.dataset.num;
+ im.onerror=()=>{
+  if(!im.isConnected)return;
+  if(n>=0&&im.src!==im.dataset.url&&/^https:\/\//.test(im.dataset.url)){im.src=im.dataset.url;return}
+  im.parentElement.outerHTML=link(im.parentElement.dataset.href,'Фото недоступно · Проверить в VK ↗','btn unavailable')
+ };
+ if(n<0){if(/^https:\/\//.test(im.dataset.url))im.src=im.dataset.url;else im.onerror();return}
+ const batch=Math.floor(n/32);
+ im.dataset.batch=batch;
+ if(photoStore.has(batch)){im.src='data:image/webp;base64,'+photoStore.get(batch)[n%32];return}
+ if(loading.has(batch))return;
+ loading.add(batch);
+ const script=document.createElement('script');script.src='photos/'+batch+'.js';
+ script.onload=()=>script.remove();
+ script.onerror=()=>{loading.delete(batch);$$('img[data-batch="'+batch+'"]').forEach(x=>x.onerror());script.remove()};
+ document.body.append(script);
+}
+function content(p){
+ let photos='',media=[];
+ for(const a of p[4]){
+  const [k,v,ref,url]=a;
+  if(k==='p'){
+   photos+='<button data-href="https://vk.ru/photo'+esc(ref)+'" aria-label="Увеличить фотографию"><img alt="Фото" width="'+Number(a[4])+'" height="'+Number(a[5])+'" loading="lazy" decoding="async" data-num="'+v+'" data-url="'+esc(url)+'"></button>';continue
+  }
+  if(k==='q'){media.push('<div><strong>'+esc(v)+'</strong><ul>'+ref.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>');continue}
+  const dest=k==='l'?ref:k==='o'?original(p):'https://vk.ru/'+({a:'audio',v:'video',d:'doc'}[k])+ref;
+  media.push(link(dest,v||'Открыть вложение').replace(/^(<a [^>]+>)/,'$1'+icon(k==='a'||k==='v'?k:'out')));
+ }
+ const extras=p[5].map(x=>'<blockquote>'+link(original(x),'Репост · '+day(x[1]))+content(x)+'</blockquote>').join('');
+ const links=media.length?'<div class="media">'+media.join('')+'</div>':'';
+ let result=(p[2]?'<div class="text">'+prose(p[2])+'</div>':'')+extras+(photos?'<div class="photos">'+photos+'</div>':'')+(media.length>3?'<details><summary>Вложения · '+media.length+'</summary>'+links+'</details>':links);
+ return result||'<div class="kicker">VK не вернул текст и вложения. '+link(original(p),'Проверить оригинал ↗')+'</div>';
+}
+function bookmark(id){
+ const on=favs.has(id),t=on?'Убрать из избранного':'В избранное';
+ return '<button data-fav="'+id+'" class="'+(on?'marked':'')+'" title="'+t+'" aria-label="'+t+'" aria-pressed="'+on+'">'+icon('mark')+'</button>';
+}
+const threads=new Map(),pending=new Map();
+function loadDiscussion(batch,rows){
+ threads.set(batch,rows);
+ if(threads.size>10)threads.delete(threads.keys().next().value);
+}
+function readBatch(batch){
+ if(threads.has(batch))return Promise.resolve(threads.get(batch));
+ if(pending.has(batch))return pending.get(batch);
+ const script=document.createElement('script');
+ const task=new Promise((resolve,reject)=>{
+  script.src='comments/'+batch+'.js';
+  script.onload=()=>threads.has(batch)?resolve(threads.get(batch)):reject();
+  script.onerror=reject;
+  document.head.append(script);
+ }).finally(()=>{pending.delete(batch);script.remove()});
+ pending.set(batch,task);return task
+}
+function stats(p){
+ const [id,,,by,,,,likes,count,signer]=p;
+ const author=signer&&by!=='Удалённый профиль'?link('https://vk.ru/id'+signer,by):esc(by);
+ return '<div class="postStats"><span class="author">'+author+'</span>'+
+ '<span class="score" title="Отметки «Нравится»" aria-label="Нравится: '+likes+'">'+icon('heart')+fmt(likes??0)+'</span>'+
+ '<button class="replies" data-thread="'+id+'" aria-controls="thread'+id+'" aria-expanded="false" aria-label="Комментарии: '+count+'" title="'+(count?'Показать комментарии':'Нет комментариев')+'" '+(count?'':'disabled')+'>'+icon('chat')+fmt(count)+(count?icon('down'):'')+'</button></div>'+
+ '<section class="thread" id="thread'+id+'" aria-label="Комментарии" hidden></section>';
+}
+function commentRow(row,url){
+ const [id,by,when,text]=row,href=url+'?reply='+id;
+ return '<div class="comment"><div class="commentHeader"><span>'+esc(by)+'</span>'+link(href,when?day(when)+' · '+when.slice(-5):'Открыть в VK')+'</div><div class="commentText">'+(text?prose(text):link(href,'Комментарий без текста · Открыть в VK ↗'))+'</div></div>';
+}
+async function toggleThread(id,collapse=false){
+ const button=$('[data-thread="'+id+'"]'),box=$('#thread'+id);
+ if(!button||button.disabled||!box)return;
+ if(!box.hidden||collapse){
+  box.hidden=true;button.setAttribute('aria-expanded','false');button.title='Показать комментарии';
+  if(collapse){button.scrollIntoView({block:'center'});button.focus({preventScroll:true})}
+  updateBar();save();return
+ }
+ box.hidden=false;button.setAttribute('aria-expanded','true');button.title='Свернуть комментарии';
+ if(box.dataset.ready){updateBar();save();return}
+ const pos=index.get(id),p=all[pos],url=original(p);
+ box.innerHTML='<div class="offlineHint" role="status">Открываю комментарии…</div>';
+ try{
+  const rows=(await readBatch(Math.floor(pos/100)))[id];
+  if(!box.isConnected||!rows)throw Error();
+  const diff=rows.length===p[8]?'':'<div class="offlineHint">В архиве '+fmt(rows.length)+' из '+fmt(p[8])+' комментариев.</div>';
+  box.innerHTML=diff+rows.map(row=>commentRow(row,url)).join('');
+  box.dataset.ready='1';
+ }catch{
+  box.innerHTML='<div class="offlineHint">Не удалось открыть обсуждение. Убедитесь, что рядом с читалкой есть папка comments.</div>';
+ }
+ box.insertAdjacentHTML('beforeend','<div class="threadBottom"><a href="'+url+'" target="_blank" rel="noopener noreferrer">В VK ↗</a><button data-collapse="'+id+'">Свернуть комментарии ↑</button></div>');
+ updateBar();save()
+}
+function article(p){
+ const [id,d]=p;
+ return '<article id="p'+id+'"><div class="meta"><time datetime="'+d.replace(' ','T')+'">'+day(d)+'</time><span>·</span>'+d.slice(-5)+'<div class="tools"><a class="btn" target="_blank" rel="noopener noreferrer" href="'+original(p)+'" title="Открыть в VK" aria-label="Открыть в VK"><span>VK</span>'+icon('out')+'</a>'+bookmark(id)+'</div></div>'+content(p)+stats(p)+'</article>';
+}
+
+const yearList=[2013,2014,2015,2016,2017];
+function sidebar(){
+ const s=state.section;
+ const button=(id,label,pic,num)=>'<button data-section="'+id+'" class="'+(s===id?'active':'')+'">'+icon(pic)+label+'<small>'+fmt(num)+'</small></button>';
+ $('#sections').innerHTML=button('','Все записи','book',all.length)+button('fav','Избранное','mark',favs.size);
+ let years='',options='<option value="">Все записи</option><option value="fav">Избранное ('+favs.size+')</option>';
+ for(const y of yearList){
+  const open=s.startsWith(String(y));
+  years+='<button class="year '+(open?'active':'')+'" data-section="'+y+'">'+icon(open?'down':'right')+y+'<small>'+fmt(totals[y]||0)+'</small></button>';
+  options+='<option value="'+y+'">'+y+' · весь год</option>';
+  if(open)years+='<div class="months">';
+  months.forEach((name,i)=>{
+   const m=y+'-'+String(i+1).padStart(2,'0');
+   if(totals[m]){
+    options+='<option value="'+m+'">'+name+' '+y+'</option>';
+    if(open)years+='<button class="'+(s===m?'active':'')+'" title="'+name+'" data-section="'+m+'">'+name.slice(0,3)+'</button>';
+   }
+  });
+  if(open)years+='</div>';
+ }
+ $('#years').innerHTML=years;
+ $('#jump').innerHTML=options;$('#jump').value=s;
+ $('#textOnly').checked=$('#mText').checked=state.text;
+ $('#photoOnly').checked=$('#mPhoto').checked=state.photo;
+}
+function filter(){
+ const q=state.q.toLowerCase(),s=state.section;
+ list=all.filter(p=>(s==='fav'?favs.has(p[0]):p[1].startsWith(s))&&(!state.text||p[2]||p[5].some(c=>c[2]))&&(!state.photo||p[4].some(a=>a[0]==='p'&&a[1]>=0))&&(!q||p[2].toLowerCase().includes(q)||p[3].toLowerCase().includes(q)||p[5].some(c=>c[2].toLowerCase().includes(q))));
+ sidebar();
+}
+async function render(resume=false){
+ live=false;clearTimeout(saveTimer);
+ const token=++restoreToken;
+ const pages=Math.max(1,Math.ceil(list.length/per));
+ if(resume&&state.id){
+  const i=list.findIndex(p=>p[0]===state.id);
+  if(i>=0)state.page=Math.floor(i/per);
+ }
+ state.page=Math.max(0,Math.min(pages-1,state.page||0));
+ const start=state.page*per,shown=list.slice(start,start+per);
+ $('#query').value=state.q;
+ $('#return').hidden=!historyStack.length;
+ $('#heading').textContent=state.q?'Результаты поиска':state.section==='fav'?'Избранное':shown.length?month(shown[0][1]):'Нет записей';
+ $('#subtitle').textContent=shown.length?'Записи '+fmt(start+1)+'–'+fmt(start+shown.length)+' из '+fmt(list.length):'';
+ $('#page').value=state.page+1;$('#maxPage').textContent=fmt(pages);
+ $('#progress').textContent=(state.page+1)+' / '+fmt(pages);
+ $$('[data-dir]').forEach(x=>x.disabled=+x.dataset.dir>0?state.page>=pages-1:!state.page);
+ $('#feed').innerHTML=shown.length?shown.map(article).join(''):'<div class="blank">'+(state.section==='fav'&&!favs.size?'Нажмите на значок закладки возле записи, чтобы добавить её в избранное.':'Ничего не найдено. Попробуйте изменить запрос или фильтр.')+'</div>';
+ $$('img[data-num]').forEach(showImg);
+ const target=resume&&state.id?$('#p'+state.id):null;
+ if(target&&state.discussion===state.id){
+  await toggleThread(state.id);
+  if(token!==restoreToken)return
+ }else state.discussion=null;
+ if(target&&state.offset!==null)scrollTo(0,scrollY+target.getBoundingClientRect().top-$('header').offsetHeight-state.offset);
+ else scrollTo(0,0);
+ if(!target){state.id=shown[0]?.[0]||null;state.offset=null}
+ persist();updateBar();
+ requestAnimationFrame(()=>{if(token===restoreToken){live=true;save()}});
+}
+function change(values){
+ Object.assign(state,{id:null,offset:null,page:0},values);filter();render()
+}
+function move(n){
+ if(n<0||n>=Math.ceil(list.length/per)||n===state.page){$('#page').value=state.page+1;return}
+ state.page=n;render()
+}
+function remember(){
+ save();const {section,q,text,photo,page,id,offset,discussion}=state;
+ historyStack.push({section,q,text,photo,page,id,offset,discussion});
+}
+function back(){
+ if(historyStack.length){Object.assign(state,historyStack.pop());filter();render(true)}
+}
+function openPost(id){
+ remember();
+ Object.assign(state,{q:'',section:'',text:false,photo:false,id,offset:12,discussion:null});filter();render(true)
+}
+let searchTimeout;
+function search(){
+ clearTimeout(searchTimeout);
+ const q=$('#query').value.trim();
+ if(q===state.q)return;
+ if(q&&!state.q)remember();
+ change({q});
+}
+$('#query').oninput=()=>{clearTimeout(searchTimeout);searchTimeout=setTimeout(search,330)};
+$('#query').onkeydown=e=>{if(e.key==='Enter'){search();e.target.blur()}};
+$('#find').onclick=()=>{if($('.top').classList.toggle('open'))$('#query').focus()};
+$('#return').onclick=back;
+$('#jump').onchange=e=>change({section:e.target.value,q:''});
+$('#textOnly').onchange=$('#mText').onchange=e=>change({text:e.target.checked});
+$('#theme').onclick=()=>{state.dark=!state.dark;prefs();persist()};
+$('#font').onclick=()=>{save();state.size=state.size>=26?17:state.size+3;prefs();render(true);note('Размер шрифта · '+state.size)};
+$('#photoOnly').onchange=$('#mPhoto').onchange=e=>change({photo:e.target.checked});
+$('.brand').onclick=()=>{if(scrollY||state.page||state.section||state.q||state.photo)remember();change({section:'',q:'',text:false,photo:false})};
+$('.brand').onkeydown=e=>{if(e.key==='Enter')$('.brand').click()};
+$('#page').onfocus=e=>e.target.select();
+$('#page').onchange=e=>{const n=parseInt(e.target.value,10);move(Number.isFinite(n)?Math.min(Math.max(1,n),Math.ceil(list.length/per))-1:state.page)};
+$('#page').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+document.addEventListener('click',e=>{
+ const item=e.target.closest('button,a');
+ if(!item||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ const d=item.dataset;
+ if(d.thread)toggleThread(+d.thread);
+ if(d.collapse)toggleThread(+d.collapse,true);
+ if(d.dir)move(state.page+Number(d.dir));
+ if('section'in d){
+  if(!state.section&&state.id)remember();
+  change({section:d.section,q:''})
+ }
+ if(d.post){e.preventDefault();openPost(+d.post)}
+ if(d.tag){e.preventDefault();remember();change({q:d.tag,section:''});if(innerWidth<=730)$('.top').classList.add('open')}
+ if(d.fav){
+  const id=+d.fav;
+  if(favs.has(id))favs.delete(id);else favs.add(id);
+  if(state.section==='fav'){save();filter();render(true)}
+  else{item.outerHTML=bookmark(id);sidebar();persist()}
+  note(favs.has(id)?'Добавлено в избранное':'Удалено из избранного');
+ }
+ if(d.href){
+  const img=item.querySelector('img');
+  if(!img?.getAttribute('src'))return;
+  const big=$('#zoom img');big.src=img.src;$('#zoom a').href=d.href;$('#zoom').showModal();
+  if(img.dataset.num>=0&&/^https:\/\//.test(img.dataset.url)){
+   const full=new Image();full.onload=()=>{if($('#zoom').open&&$('#zoom a').href===d.href)big.src=full.src};full.src=img.dataset.url
+  }
+ }
+});
+$('#zoom').onclick=e=>{if(e.target===$('#zoom'))$('#zoom').close()};
+document.addEventListener('keydown',e=>{
+ if($('#zoom').open||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,select,textarea'))return;
+ if(e.key==='ArrowRight')move(state.page+1);
+ if(e.key==='ArrowLeft')move(state.page-1);
+ if(e.key==='Escape')back();
+ if(e.key==='/'){e.preventDefault();if(innerWidth<=730)$('.top').classList.add('open');$('#query').focus()}
+});
+async function start(){
+ const reply=await fetch('posts.bin');
+ if(!reply.ok)throw Error('HTTP '+reply.status);
+ const total=Number(reply.headers.get('Content-Length'))||36197079;
+ let received=0;
+ const progress=new TransformStream({transform(chunk,controller){
+  received+=chunk.length;
+  $('#subtitle').textContent='Загружено '+Math.min(100, Math.floor(100*received/total))+'%';
+  controller.enqueue(chunk);
+ }});
+ const stream=reply.body.pipeThrough(progress).pipeThrough(new DecompressionStream('gzip'));
+ all=await new Response(stream).json();
+ all.forEach((p,i)=>{
+  index.set(p[0],i);
+  for(const n of [4,7]){const k=p[1].slice(0,n);totals[k]=(totals[k]||0)+1}
+ });
+ if(state.q&&innerWidth<=730)$('.top').classList.add('open');
+ filter();render(true);
+}
+start().catch(e=>{console.error(e);$('#heading').textContent='Не удалось открыть архив';$('#subtitle').textContent='Проверьте соединение и обновите страницу в современном браузере.'});
+</script></body></html>
